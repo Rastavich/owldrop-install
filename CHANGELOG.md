@@ -8,6 +8,29 @@ The `release` workflow turns the newest section below into the GitHub release
 notes and publishes this file to the public install repository, where
 <https://owldrop.app/changelog> renders it. Keep the newest entry on top.
 
+## [0.12.0]
+
+### Changed
+
+- **Wails 3.1.0** (from 3.0.0-beta.5) — the desktop framework's first stable
+  line. Picks up 3.0.0's fix for GHSA-2p5f-2gx8-mh8m (cross-origin frames
+  sending reserved `wails:` messages on Linux) and a safer self-updater that
+  validates an update and rolls back a damaged one. The Ubuntu 24.04
+  (GTK3 / WebKit2GTK 4.1) build is still supported.
+- **Vite 8, @vitejs/plugin-react 6, TypeScript 7** for the UI build (TS 7's
+  native compiler typechecks in under a second).
+
+### Fixed
+
+- **Linux deb/rpm packages now include tailcat** — the GTK4 packages
+  (Ubuntu 24.10+, Debian 13+, Fedora, Arch) in 0.11.0 and 0.11.1 were missing
+  the bundled tailcat and the `owldrop://` link handler, so *Send to anyone*
+  and *Receive via tailcat* needed a separate tailcat install and share links
+  didn't open in Owldrop. The release tooling now checks the packaging before
+  every release.
+- **Ubuntu 24.04 packages show the right version** — the GTK3 deb/rpm were
+  labeled 0.7.3 regardless of the actual release.
+
 ## [0.11.1]
 
 This is the first published 0.11 release: 0.11.0's macOS build never ran,

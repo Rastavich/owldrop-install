@@ -8,6 +8,30 @@ The `release` workflow turns the newest section below into the GitHub release
 notes and publishes this file to the public install repository, where
 <https://owldrop.app/changelog> renders it. Keep the newest entry on top.
 
+## [0.12.1]
+
+### Changed
+
+- **Anonymous usage stats count days in use, not launches** — an app that
+  stays in the tray now reports one heartbeat per day, and events from the
+  last minute are sent on quit instead of being lost. Builds from source
+  (version `dev`) no longer report anything.
+
+### Security
+
+- **Quitting on macOS stops "Send to anyone" shares** — the app exited
+  before ending its shares, so a share link could keep working after Owldrop
+  was closed.
+- **Go 1.27.5 and `golang.org/x/net` 0.64.0** — fix six reachable
+  vulnerabilities in HTTP, upload and JSON handling. The bundled tailcat is
+  rebuilt with both, plus `pkg/sftp` 1.13.13, which stops the recipient of a
+  share from crashing it.
+
+### Fixed
+
+- **Opting out of usage stats takes effect immediately** — events recorded
+  in the minute before switching them off were still sent.
+
 ## [0.12.0]
 
 ### Changed
